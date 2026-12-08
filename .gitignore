@@ -1,0 +1,4 @@
+# 本地预览配置（不上传到 GitHub）
+.claude/
+node_modules/
+*.log

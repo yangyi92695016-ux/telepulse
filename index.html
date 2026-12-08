@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TelePulse" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>TelePulse 远脉 | 远程康复平台</title>
+  <meta name="description" content="远程康复平台：治疗师开处方、患者居家 AI 跟练、每日打卡与报告回传、点对点加密视频随访。无需注册，数据不经服务器。" />
+  <meta name="keywords" content="远程康复, 远程随访, 居家康复, 康复处方, 视频随访, AI 姿态识别, WebRTC, telerehabilitation, telehealth, remote physiotherapy, home exercise program, 원격 재활, 영상 상담" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TelePulse 远脉 | 远程康复平台" />
+  <meta property="og:description" content="治疗师开处方 → 患者居家 AI 跟练与打卡 → 报告一键回传 → 点对点加密视频随访。无需注册，不经服务器。" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/extra.css" />
+  <link rel="stylesheet" href="assets/css/rehab.css" />
+  <link rel="stylesheet" href="assets/css/tele.css" />
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow g1" aria-hidden="true"></div>
+  <div class="bg-glow g2" aria-hidden="true"></div>
+  <div class="bg-glow g3" aria-hidden="true"></div>
+
+  <header id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#/home" aria-label="TelePulse 远脉">
+        <img class="brand-logo" src="icon.svg" alt="" />
+        <span class="brand-text">
+          <span class="brand-name">TelePulse<b>远脉</b></span>
+          <span class="brand-tag" data-i18n="brandTag">远脉 · 远程康复平台</span>
+        </span>
+      </a>
+
+      <nav id="mainNav" aria-label="Main navigation">
+        <a data-route="home" href="#/home" data-nav="nav.home">首页</a>
+        <a data-route="patient" href="#/patient" data-nav="nav.patient">患者端</a>
+        <a data-route="therapist" href="#/therapist" data-nav="nav.therapist">治疗师</a>
+        <a data-route="live" href="#/live" data-nav="nav.live">视频随访</a>
+        <a data-route="train" href="#/train" data-nav="nav.train">AI 训练</a>
+        <div class="nav-group">
+          <button type="button"><span class="nav-label" data-nav="nav.more">更多</span> <span class="caret">▼</span></button>
+          <div class="nav-dropdown">
+            <a data-route="rx" href="#/rx" data-nav="nav.rx">处方编辑</a>
+            <a data-route="check" href="#/check" data-nav="nav.check">设备检测</a>
+            <a data-route="plans" href="#/plans" data-nav="nav.plans">康复方案</a>
+            <a data-route="library" href="#/library" data-nav="nav.library">动作库</a>
+            <a data-route="rom" href="#/rom" data-nav="nav.rom">关节活动度</a>
+            <a data-route="assess" href="#/assess" data-nav="nav.assess">康复评估</a>
+            <a data-route="data" href="#/data" data-nav="nav.data">数据中心</a>
+            <a data-route="health" href="#/health" data-nav="nav.health">心率监测</a>
+            <a data-route="tech" href="#/tech" data-nav="nav.tech">核心技术</a>
+            <a data-route="contact" href="#/contact" data-nav="nav.contact">关于与联系</a>
+          </div>
+        </div>
+        <a data-route="guide" href="#/guide" class="nav-cta" data-nav="nav.guide">使用指南</a>
+      </nav>
+
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button data-lang="zh" title="中文">中</button>
+          <button data-lang="en" title="English">EN</button>
+          <button data-lang="ko" title="한국어">한</button>
+        </div>
+        <button id="navToggle" class="nav-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <footer id="siteFooter"></footer>
+
+  <div id="toast" role="status"></div>
+  <div class="modal-mask" id="tpModal"><div class="modal tp-modal" id="tpModalBody" role="dialog" aria-modal="true"></div></div>
+
+  <!-- 框架与康复模块沿用 RehabPulse 康脉（SafePulse-K 架构）；远程康复模块为 TelePulse 新增 -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/i18n-tele.js"></script>
+  <script src="assets/js/util.js"></script>
+  <script src="assets/js/rehab-data.js"></script>
+  <script src="assets/js/anim.js"></script>
+  <script src="assets/js/pose-engine.js"></script>
+  <script src="assets/js/pose-ai.js"></script>
+  <script src="assets/js/pose-demo.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/heart.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/qr.js"></script>
+  <script src="assets/js/share.js"></script>
+  <script src="assets/js/signal.js"></script>
+  <script src="assets/js/rtc.js"></script>
+  <script src="assets/js/patient-agent.js"></script>
+  <script src="assets/js/trainer.js"></script>
+  <script src="assets/js/rom.js"></script>
+  <script src="assets/js/assess.js"></script>
+  <script src="assets/js/live.js"></script>
+  <script src="assets/js/patient.js"></script>
+  <script src="assets/js/therapist.js"></script>
+  <script src="assets/js/rx.js"></script>
+  <script src="assets/js/check.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    /* PWA Service Worker 注册（仅 https / localhost 下生效） */
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

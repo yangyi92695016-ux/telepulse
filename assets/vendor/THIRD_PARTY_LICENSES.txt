@@ -1,0 +1,114 @@
+TelePulse 远脉 — third-party components and adapted open-source work
+====================================================================
+
+TelePulse is the telerehabilitation sister project of RehabPulse 康脉
+(https://yangyi92695016-ux.github.io/rehabpulse/). Items 1–4 come with the code
+carried over from RehabPulse; items 5–7 were added for TelePulse.
+
+1) mediapipe/ — MediaPipe Tasks Vision 1.2.3 (@mediapipe/tasks-vision), bundled for offline use
+   Copyright Google LLC. Licensed under the Apache License, Version 2.0.
+   https://github.com/google-ai-edge/mediapipe
+   Model: Pose Landmarker Lite (pose_landmarker_lite.task)
+   from https://storage.googleapis.com/mediapipe-models/ — Apache License 2.0.
+   Full license text: https://www.apache.org/licenses/LICENSE-2.0
+
+2) assets/js/rehab-data.js — exercise key points, cautions, tempo notes and the
+   three-stage (early / middle / late) condition-plan structure are adapted from
+   MoonWave — https://github.com/changmengyue/MoonWave
+
+   MIT License
+
+   Copyright (c) 2026 changmengyue, Soul965
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+3) assets/js/pose-engine.js — OneEuroFilter, StableFlag and the hysteresis
+   RepCounter state machine are adapted from
+   PostureVision — https://github.com/aksharaagarwal21/PostureVision
+
+   MIT License
+
+   Copyright (c) 2026 Akshara Kumari
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+4) Site framework, design system, animation engine, heart-rate (Web Bluetooth)
+   engine and the large-file model loader are carried over from the author's
+   earlier project SafePulse-K 安脉.
+
+5) assets/js/qr.js — the QR Code encoder (byte mode, versions 1–40, error-correction
+   boost, Reed–Solomon, mask scoring) is a re-implementation that follows the
+   algorithm of Project Nayuki's "QR Code generator library".
+   https://www.nayuki.io/page/qr-code-generator-library
+
+   Copyright (c) Project Nayuki. (MIT License)
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of
+   this software and associated documentation files (the "Software"), to deal in
+   the Software without restriction, including without limitation the rights to
+   use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+   the Software, and to permit persons to whom the Software is furnished to do so,
+   subject to the following conditions:
+   - The above copyright notice and this permission notice shall be included in
+     all copies or substantial portions of the Software.
+   - The Software is provided "as is", without warranty of any kind, express or
+     implied, including but not limited to the warranties of merchantability,
+     fitness for a particular purpose and noninfringement. In no event shall the
+     authors or copyright holders be liable for any claim, damages or other
+     liability, whether in an action of contract, tort or otherwise, arising from,
+     out of or in connection with the Software or the use or other dealings in the
+     Software.
+
+6) assets/js/signal.js / rtc.js — no third-party code is bundled.
+   Cloud signaling is the site's own minimal MQTT 3.1.1 client (QoS 0 over
+   WebSocket/TLS). Every signaling message (SDP / ICE candidates) is first
+   encrypted with AES-GCM using a key derived (PBKDF2) from the session code, then
+   published to the free public brokers broker.emqx.io (EMQX), broker.hivemq.com
+   (HiveMQ) and test.mosquitto.org (Eclipse Mosquitto); the brokers only see
+   ciphertext. The idea of using public MQTT brokers for WebRTC signaling comes
+   from Trystero — https://github.com/dmotz/trystero (MIT License, Dan Motzenbecker).
+   rtc.js lists public STUN servers (Cloudflare, Google, Xiaomi) and the public
+   PeerJS TURN relay (eu-0 / us-0.turn.peerjs.com) as a fallback; a TURN relay only
+   forwards DTLS / SRTP-encrypted traffic it cannot read.
+
+7) AI training, range-of-motion, assessment, exercise library, rehab plans, data
+   center and the pose engine / demo figure are carried over from the author's
+   earlier project RehabPulse 康脉 (itself built on SafePulse-K 安脉, item 4).
+
+Reference values used in the UI (cited on the relevant pages):
+   - Normal range of motion: American Academy of Orthopaedic Surgeons (AAOS).
+   - Barthel Index: Mahoney & Barthel (1965); dependency grades per WS/T 431-2013.
+   - 30-Second Chair Stand and Timed Up and Go cut-offs: CDC STEADI.
+   - Max heart rate: Tanaka et al. (2001), 208 − 0.7 × age; Karvonen heart-rate reserve.

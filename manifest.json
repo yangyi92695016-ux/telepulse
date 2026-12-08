@@ -1,0 +1,22 @@
+{
+  "name": "TelePulse 远脉 · 远程康复",
+  "short_name": "TelePulse",
+  "description": "远程康复平台：治疗师开处方、患者居家 AI 跟练、每日打卡与报告回传、点对点加密视频随访。无需注册，数据不经服务器。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05080f",
+  "theme_color": "#05080f",
+  "lang": "zh",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "我的康复（患者端）", "url": "./#/patient", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "治疗师工作台", "url": "./#/therapist", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "视频随访", "url": "./#/live", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
